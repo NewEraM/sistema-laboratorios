@@ -1,0 +1,204 @@
+@import "tailwindcss";
+/* =========================================
+   LABCONTROL — SISTEMA DE TEMAS
+========================================= */
+
+.lab-shell {
+  --background: #EDE6D8;
+  --foreground: #28251F;
+  --surface: #F8F5EE;
+  --surface-muted: #E5DDCF;
+  --border: #D0C5B3;
+  --muted: #756B5D;
+  --primary: #6B563A;
+  --primary-hover: #493923;
+
+  background: var(--background);
+  color: var(--foreground);
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.lab-shell[data-theme="arctic"] {
+  --background: #DCE8EF;
+  --foreground: #202D3A;
+  --surface: #F5F9FC;
+  --surface-muted: #E5EEF4;
+  --border: #C1D1DD;
+  --muted: #64788A;
+  --primary: #315D7A;
+  --primary-hover: #23445D;
+}
+
+.lab-shell[data-theme="sage"] {
+  --background: #DDE5D8;
+  --foreground: #293329;
+  --surface: #F4F7F0;
+  --surface-muted: #E7EDE1;
+  --border: #C5D0BD;
+  --muted: #687763;
+  --primary: #506B4B;
+  --primary-hover: #354A32;
+}
+
+.lab-shell[data-theme="midnight"] {
+  --background: #171C29;
+  --foreground: #F0EEE8;
+  --surface: #252B3A;
+  --surface-muted: #30384A;
+  --border: #414B60;
+  --muted: #B0B8C8;
+  --primary: #B99A62;
+  --primary-hover: #D0B47E;
+}
+
+.lab-shell[data-theme="lavender"] {
+  --background: #E8DFF0;
+  --foreground: #30283B;
+  --surface: #F8F4FA;
+  --surface-muted: #EEE7F3;
+  --border: #D2C4DE;
+  --muted: #776A84;
+  --primary: #70558C;
+  --primary-hover: #503A68;
+}
+
+/* Estrutura */
+.lab-shell header,
+.lab-shell aside,
+.lab-shell footer {
+  background-color: var(--surface);
+  border-color: var(--border);
+}
+
+.lab-shell main {
+  color: var(--foreground);
+}
+
+.lab-shell main > div:first-child {
+  background-color: var(--surface-muted);
+  border-color: var(--border);
+}
+
+/* Superfícies */
+.lab-shell .bg-white,
+.lab-shell .bg-white\/95,
+.lab-shell .bg-white\/90,
+.lab-shell .bg-white\/80,
+.lab-shell .bg-white\/70,
+.lab-shell .bg-white\/60 {
+  background-color: var(--surface) !important;
+}
+
+.lab-shell .bg-gray-50,
+.lab-shell .bg-gray-100 {
+  background-color: var(--surface-muted) !important;
+}
+
+/* Texto */
+.lab-shell .text-gray-900,
+.lab-shell .text-gray-800 {
+  color: var(--foreground) !important;
+}
+
+.lab-shell .text-gray-700,
+.lab-shell .text-gray-600 {
+  color: var(--foreground) !important;
+  opacity: .88;
+}
+
+.lab-shell .text-gray-500,
+.lab-shell .text-gray-400 {
+  color: var(--muted) !important;
+}
+
+/* Bordas */
+.lab-shell .border-gray-100,
+.lab-shell .border-gray-200,
+.lab-shell .border-gray-300 {
+  border-color: var(--border) !important;
+}
+
+/* Botões e navegação */
+.lab-shell .bg-blue-600,
+.lab-shell .bg-blue-700 {
+  background-color: var(--primary) !important;
+  color: #fff !important;
+}
+
+.lab-shell .hover\:bg-blue-700:hover,
+.lab-shell .hover\:bg-blue-800:hover {
+  background-color: var(--primary-hover) !important;
+}
+
+.lab-shell .text-blue-900,
+.lab-shell .text-blue-800,
+.lab-shell .text-blue-700,
+.lab-shell .text-blue-600 {
+  color: var(--primary) !important;
+}
+
+.lab-shell .bg-blue-50,
+.lab-shell .bg-blue-100 {
+  background-color: var(--surface-muted) !important;
+}
+
+.lab-shell .border-blue-100,
+.lab-shell .border-blue-200 {
+  border-color: var(--border) !important;
+}
+
+.lab-shell .hover\:bg-gray-50:hover,
+.lab-shell .hover\:bg-gray-100:hover {
+  background-color: var(--surface-muted) !important;
+}
+
+/* Formulários */
+.lab-shell input,
+.lab-shell textarea,
+.lab-shell select {
+  background-color: var(--surface) !important;
+  color: var(--foreground) !important;
+  border-color: var(--border) !important;
+}
+
+.lab-shell input::placeholder,
+.lab-shell textarea::placeholder {
+  color: var(--muted) !important;
+}
+
+/* Cartões */
+.lab-shell .surface-card,
+.lab-shell .interactive-card {
+  background-color: var(--surface);
+  border-color: var(--border);
+}
+
+/* Ajustes Midnight */
+.lab-shell[data-theme="midnight"] {
+  color-scheme: dark;
+}
+
+.lab-shell[data-theme="midnight"] .bg-blue-600,
+.lab-shell[data-theme="midnight"] .bg-blue-700 {
+  color: #211D16 !important;
+}
+
+.lab-shell[data-theme="midnight"] .text-blue-700,
+.lab-shell[data-theme="midnight"] .text-blue-600 {
+  color: #D0B47E !important;
+}
+
+/* Alertas semânticos */
+.lab-shell .bg-emerald-50 { background-color: #E6EFE5 !important; }
+.lab-shell .text-emerald-700 { color: #35613D !important; }
+.lab-shell .bg-amber-50 { background-color: #F5EBD5 !important; }
+.lab-shell .text-amber-700 { color: #79551E !important; }
+.lab-shell .bg-red-50 { background-color: #F5E4DF !important; }
+.lab-shell .text-red-700 { color: #923E32 !important; }
+
+.lab-shell[data-theme="midnight"] .bg-emerald-50 { background-color: #203B32 !important; }
+.lab-shell[data-theme="midnight"] .text-emerald-700 { color: #8DD4AE !important; }
+.lab-shell[data-theme="midnight"] .bg-amber-50 { background-color: #443820 !important; }
+.lab-shell[data-theme="midnight"] .text-amber-700 { color: #EBC77F !important; }
+.lab-shell[data-theme="midnight"] .bg-red-50 { background-color: #472B32 !important; }
+.lab-shell[data-theme="midnight"] .text-red-700 { color: #F0A3A3 !important; }

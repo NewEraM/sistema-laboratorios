@@ -1,0 +1,35 @@
+﻿# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+
+# Build and cache
+.next/
+dist/
+build/
+out/
+coverage/
+.turbo/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+
+# Local storage and uploads
+storage/
+uploads/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
