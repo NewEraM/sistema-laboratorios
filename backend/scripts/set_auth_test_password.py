@@ -1,14 +1,7 @@
-
 from getpass import getpass
 
-from sqlalchemy import select
-
 from app.core.database import SessionLocal
-from app.core.security import hash_password, verify_password
-from app.models.user import User
-
-
-EMAIL = "admin-e1686f90@example.com"
+from test_user_config import get_test_user, update_test_password
 
 
 def main() -> None:
@@ -18,27 +11,20 @@ def main() -> None:
     if password != confirmation:
         raise ValueError("As senhas não coincidem.")
 
-    if len(password) < 14:
-        raise ValueError("Use uma senha com pelo menos 14 caracteres.")
-
-    if len(password) > 128:
-        raise ValueError("A senha deve ter no máximo 128 caracteres.")
-
     with SessionLocal.begin() as db:
-        user = db.scalar(
-            select(User).where(User.email == EMAIL)
+        user = get_test_user(db)
+
+        update_test_password(
+            db=db,
+            user=user,
+            password=password,
         )
 
-        if user is None:
-            raise RuntimeError("Usuário de teste não encontrado.")
+        print("[OK] Nova senha validada.")
+        print("[OK] Versão da sessão:", user.session_version)
 
-        user.password_hash = hash_password(password)
-        db.flush()
-
-        if not verify_password(password, user.password_hash):
-            raise RuntimeError("Falha na validação da nova senha.")
-
-    print("Senha redefinida e verificada com sucesso.")
+    print("[OK] Senha redefinida com sucesso.")
+    print("[OK] Sessões anteriores invalidadas.")
 
 
 if __name__ == "__main__":

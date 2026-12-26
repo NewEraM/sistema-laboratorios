@@ -1,30 +1,19 @@
-
 from getpass import getpass
-
-from sqlalchemy import select
 
 from app.core.database import SessionLocal
 from app.core.security import verify_password
-from app.models.user import User
-
-
-EMAIL = "admin-e1686f90@example.com"
+from test_user_config import get_test_user
 
 
 def main() -> None:
-    password = getpass("Digite a senha que deseja testar: ")
+    password = getpass("Digite a senha que deseja verificar: ")
 
     with SessionLocal() as db:
-        user = db.scalar(
-            select(User).where(User.email == EMAIL)
-        )
-
-        if user is None:
-            print("[ERROR] Usuário não encontrado.")
-            return
+        user = get_test_user(db)
 
         print("[OK] Usuário encontrado.")
         print("Conta ativa:", user.is_active)
+        print("Versão da sessão:", user.session_version)
 
         matches = verify_password(
             password,

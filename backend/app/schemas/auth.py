@@ -5,6 +5,7 @@ from pydantic import (
     EmailStr,
     Field,
     field_validator,
+    model_validator,
 )
 from uuid import UUID
 
@@ -45,3 +46,27 @@ class UpdateProfileRequest(BaseModel):
             raise ValueError("O nome deve ter pelo menos 2 caracteres.")
 
         return value
+
+class ChangePasswordRequest(BaseModel):
+    current_password: str = Field(
+        min_length=1,
+        max_length=128,
+    )
+    new_password: str = Field(
+        min_length=12,
+        max_length=128,
+    )
+    confirm_password: str = Field(
+        min_length=12,
+        max_length=128,
+    )
+
+    @model_validator(mode="after")
+    def validate_password_confirmation(self):
+        if self.new_password != self.confirm_password:
+            raise ValueError("As novas senhas não coincidem.")
+
+        if self.current_password == self.new_password:
+            raise ValueError("A nova senha deve ser diferente da atual.")
+
+        return self

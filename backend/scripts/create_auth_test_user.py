@@ -1,5 +1,4 @@
-
-from secrets import token_urlsafe
+from getpass import getpass
 from uuid import uuid4
 
 from sqlalchemy import select
@@ -14,8 +13,18 @@ from app.models.user import User
 
 def main() -> None:
     suffix = uuid4().hex[:8]
-    email = f"admin-{suffix}@example.invalid"
-    password = token_urlsafe(18)
+    email = f"admin-{suffix}@example.com"
+
+    password = getpass("Digite a senha da nova conta: ")
+    confirmation = getpass("Confirme a senha: ")
+
+    if password != confirmation:
+        raise ValueError("As senhas não coincidem.")
+
+    if not 14 <= len(password) <= 128:
+        raise ValueError(
+            "A senha deve ter entre 14 e 128 caracteres."
+        )
 
     with SessionLocal.begin() as db:
         role = db.scalar(
@@ -47,19 +56,21 @@ def main() -> None:
 
         db.flush()
 
+        organization_id = organization.id
+
         membership = Membership(
             user_id=user.id,
-            organization_id=organization.id,
+            organization_id=organization_id,
             role_id=role.id,
             status="active",
         )
         db.add(membership)
 
-    print("\nTest account created successfully.")
-    print(f"Email: {email}")
-    print(f"Password: {password}")
-    print("Role: organization_admin")
-    print(f"Organization ID: {organization.id}")
+    print("\n[OK] Conta de teste criada.")
+    print(f"E-mail: {email}")
+    print("Senha cadastrada sem exibição no terminal.")
+    print("Perfil: organization_admin")
+    print(f"Organization ID: {organization_id}")
 
 
 if __name__ == "__main__":

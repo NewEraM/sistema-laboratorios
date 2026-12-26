@@ -43,7 +43,12 @@ def get_current_user(
         select(User).where(User.id == user_id)
     )
 
-    if user is None or not user.is_active:
+    if (
+        user is None
+        or not user.is_active
+        or type(payload.get("sv")) is not int
+        or payload["sv"] != user.session_version
+    ):
         raise credentials_exception
 
     return user

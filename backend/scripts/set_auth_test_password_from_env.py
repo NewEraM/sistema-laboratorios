@@ -1,36 +1,31 @@
-import os
-
-from sqlalchemy import select
-
 from app.core.database import SessionLocal
-from app.core.security import hash_password, verify_password
-from app.models.user import User
+from test_user_config import get_test_user, update_test_password
 
-
-EMAIL = "admin-e1686f90@example.com"
+import os
 
 
 def main() -> None:
     password = os.environ.get("LABCONTROL_TEST_PASSWORD")
 
-    if not password or not 14 <= len(password) <= 128:
-        raise ValueError("Senha ausente ou com tamanho inválido.")
-
-    with SessionLocal.begin() as db:
-        user = db.scalar(
-            select(User).where(User.email == EMAIL)
+    if not password:
+        raise ValueError(
+            "Defina a variável LABCONTROL_TEST_PASSWORD."
         )
 
-        if user is None:
-            raise RuntimeError("Usuário de teste não encontrado.")
+    with SessionLocal.begin() as db:
+        user = get_test_user(db)
 
-        user.password_hash = hash_password(password)
-        db.flush()
+        update_test_password(
+            db=db,
+            user=user,
+            password=password,
+        )
 
-        if not verify_password(password, user.password_hash):
-            raise RuntimeError("Falha na verificação da senha.")
+        print("[OK] Nova senha validada.")
+        print("[OK] Versão da sessão:", user.session_version)
 
-    print("[OK] Senha atualizada e verificada no PostgreSQL.")
+    print("[OK] Senha redefinida.")
+    print("[OK] Sessões anteriores invalidadas.")
 
 
 if __name__ == "__main__":

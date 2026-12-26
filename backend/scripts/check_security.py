@@ -1,4 +1,3 @@
-
 from datetime import timedelta
 
 import jwt
@@ -25,17 +24,20 @@ def main() -> None:
     print("[OK] Correct password accepted.")
     print("[OK] Incorrect password rejected.")
 
-    # Test valid JWT generation and validation.
+    # Test JWT generation with session version.
     token = create_access_token(
-        subject="test-user-123"
+        subject="test-user-123",
+        session_version=0,
     )
 
     payload = decode_access_token(token)
 
     assert payload["sub"] == "test-user-123"
     assert payload["type"] == "access"
+    assert payload["sv"] == 0
 
     print("[OK] JWT generated and validated.")
+    print("[OK] Session version claim validated.")
 
     # Test invalid signature rejection.
     token_parts = token.split(".")
@@ -52,6 +54,7 @@ def main() -> None:
     # Test expired JWT rejection.
     expired_token = create_access_token(
         subject="test-user-123",
+        session_version=0,
         expires_delta=timedelta(seconds=-1),
     )
 

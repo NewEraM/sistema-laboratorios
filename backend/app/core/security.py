@@ -38,6 +38,7 @@ def verify_password(
 def create_access_token(
     *,
     subject: str,
+    session_version: int,
     expires_delta: timedelta | None = None,
 ) -> str:
     """Create a signed JWT access token."""
@@ -55,8 +56,12 @@ def create_access_token(
         )
     )
 
+    if session_version < 0:
+        raise ValueError("Session version cannot be negative.")
+
     payload = {
         "sub": subject,
+        "sv": session_version,
         "iat": now,
         "exp": expiration,
         "type": "access",
@@ -77,7 +82,7 @@ def decode_access_token(token: str) -> dict[str, Any]:
         settings.JWT_SECRET_KEY.get_secret_value(),
         algorithms=[settings.JWT_ALGORITHM],
         options={
-            "require": ["sub", "iat", "exp", "type"],
+            "require": ["sub", "iat", "exp", "type", "sv"],
         },
     )
 

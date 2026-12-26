@@ -12,11 +12,12 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app.core.security import create_access_token, verify_password
+from app.core.security import create_access_token, hash_password, verify_password
 from app.api.dependencies.authentication import get_current_user
 from app.models.user import User
 from app.schemas.auth import (
     AuthenticatedUserResponse,
+    ChangePasswordRequest,
     LoginRequest,
     TokenResponse,
     UpdateProfileRequest,
@@ -72,7 +73,8 @@ def login(
         )
 
     access_token = create_access_token(
-        subject=str(user.id)
+        subject=str(user.id),
+        session_version=user.session_version,
     )
 
     return TokenResponse(
@@ -89,6 +91,31 @@ def get_authenticated_user(
     current_user: User = Depends(get_current_user),
 ):
     return build_user_response(current_user)
+
+@router.post(
+    "/me/change-password",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+def change_authenticated_user_password(
+    password_data: ChangePasswordRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> Response:
+    if not verify_password(
+        password_data.current_password,
+        current_user.password_hash,
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="A senha atual esta incorreta.",
+        )
+
+    current_user.password_hash = hash_password(password_data.new_password)
+    current_user.session_version += 1
+
+    db.commit()
+
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 @router.patch("/me", response_model=AuthenticatedUserResponse)
 def update_authenticated_user(
