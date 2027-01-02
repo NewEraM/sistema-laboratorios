@@ -45,7 +45,11 @@ A arquitetura está organizada em três áreas principais:
 - **Dados, arquivos e operação:** banco relacional, armazenamento de arquivos, processamento assíncrono e infraestrutura.
 
 <p align="center">
-  <img src="docs/diagrama-arquitetura-labcontrol.webp" alt="Diagrama da arquitetura técnica e evolução do LabControl" width="100%" />
+  <img
+    src="docs/diagrama-arquitetura-atualizada-labcontrol.webp"
+    alt="Arquitetura técnica atualizada do LabControl"
+    width="100%"
+  />
 </p>
 
 ### 2. Ambiente local de desenvolvimento e testes
@@ -200,6 +204,82 @@ Infraestrutura como Kafka, Redis e Kubernetes será introduzida conforme requisi
 - GitHub: [github.com/NewEraM](https://github.com/NewEraM)
 - LinkedIn: [linkedin.com/in/guilherme-muniz-dev](https://www.linkedin.com/in/guilherme-muniz-dev/)
 - Local: Itu - SP, Brasil
+
+
+---
+
+## Atualização de arquitetura e roteiro de evolução — dezembro de 2026
+
+Esta seção complementa o conteúdo anterior do README e registra o estado técnico validado mais recente, bem como a sequência de trabalho definida para as próximas entregas. O conteúdo histórico acima foi preservado.
+
+### Estado técnico consolidado
+
+A fundação técnica do LabControl avançou além das etapas descritas em partes do planejamento inicial:
+
+- **Backend:** API FastAPI organizada por módulos, com autenticação baseada em JWT e hash de senhas Argon2id.
+- **Sessões:** controle de versão de sessão (`session_version`) para permitir invalidação de tokens após alterações de credenciais.
+- **Persistência:** PostgreSQL 17, SQLAlchemy e Alembic; seis migrações aplicadas até `head`.
+- **Multi-institucionalidade:** entidades de organizações, laboratórios, usuários e vínculos institucionais implementadas na base de dados.
+- **RBAC:** 50 permissões, cinco papéis de sistema e 123 associações entre papéis e permissões; seed idempotente.
+- **Perfil:** edição de nome e operações de avatar com validação e processamento de imagem.
+- **Testes automatizados:** 73 testes aprovados com `pytest`.
+- **Qualidade de migrações:** `alembic check` sem operações pendentes e validação de migrações em banco isolado.
+- **Dependências:** `poetry check --lock` aprovado.
+- **Versionamento:** commit `d25dbb8` enviado para `origin/master`; estado de trabalho registrado como sincronizado naquele ponto.
+
+Esses resultados representam a base implementada e testada. Não significam que todos os módulos operacionais, fluxos completos de negócio ou a implantação em produção estejam concluídos.
+
+### Ambiente de desenvolvimento e testes
+
+O desenvolvimento permanece dividido entre duas máquinas:
+
+1. **PC principal — Windows 11:** edição do código, uso do VS Code, Git e desenvolvimento da aplicação.
+2. **Notebook — Debian 13 XFCE:** ambiente local independente para execução de serviços e testes em Linux, iniciado sob demanda.
+
+A comunicação entre as máquinas ocorre pela rede local, com acesso SSH por chave e sem exposição pública do notebook. O PostgreSQL de testes é executado em ambiente controlado com Docker Compose. O notebook é a máquina de trabalho definida para a próxima etapa de configuração; o GitHub Actions executará os jobs em runners do GitHub, não no hardware do notebook.
+
+### Próxima atividade — configurar CI do backend
+
+A atividade imediata é implementar integração contínua (CI) para o backend:
+
+1. Conferir no notebook o estado do repositório, a branch `master` e o último commit.
+2. Criar o workflow `.github/workflows/backend-ci.yml`.
+3. Configurar Python 3.12 e Poetry no runner do GitHub.
+4. Instalar as dependências de forma reproduzível a partir do `poetry.lock`.
+5. Executar `poetry check --lock` e a suíte `pytest`.
+6. Fazer commit e push da configuração.
+7. Verificar a execução no GitHub Actions e corrigir eventuais falhas.
+
+**Situação:** planejado como próximo trabalho; o workflow ainda não deve ser considerado configurado ou validado.
+
+### Sequência de evolução após a CI inicial
+
+| Fase | Entrega | Escopo |
+|---|---|---|
+| 1 | CI do backend | Automatizar instalação e testes no GitHub Actions. |
+| 2 | CI ampliada | Adicionar PostgreSQL de serviço, testes de migração em banco isolado e verificações do frontend, conforme os scripts existentes. |
+| 3 | Segurança e conta | Completar alteração e recuperação de senha, verificação de e-mail e MFA conforme prioridade. |
+| 4 | Domínio laboratorial | Evoluir cadastro e gestão de laboratórios, equipamentos, inventário e manutenção. |
+| 5 | Documentos e qualidade | Implementar versionamento, revisão, aprovação, não conformidades, auditoria e rastreabilidade. |
+| 6 | ERP e SaaS | Evoluir clientes, contratos, orçamentos, custos, financeiro, planos e cobrança. |
+| 7 | Operação | Preparar backups, observabilidade, homologação, publicação automatizada (CD) e rollback. |
+| 8 | Escala e clientes | Introduzir armazenamento privado, cache e mensageria conforme requisitos reais; avaliar apps mobile e desktop após estabilização da API. |
+
+Redis, MinIO/S3, Kafka/KRaft, Kubernetes, observabilidade avançada, CD e aplicativos mobile/desktop permanecem decisões ou entregas futuras, salvo quando explicitamente identificados como já instalados e testados no ambiente.
+
+### Diagramas
+
+Os dois diagramas abaixo são mantidos em `docs/` e documentam perspectivas complementares: arquitetura técnica e ambiente local de desenvolvimento/testes.
+
+- `docs/diagrama-arquitetura-labcontrol.webp`
+- `docs/diagrama-ambiente-testes-labcontrol.webp`
+
+### Responsável e links profissionais
+
+**Guilherme Arthur Muniz Turchiai**
+
+- GitHub: [github.com/NewEraM](https://github.com/NewEraM)
+- LinkedIn: [linkedin.com/in/guilherme-muniz-dev](https://www.linkedin.com/in/guilherme-muniz-dev/)
 
 ## Status do projeto
 
