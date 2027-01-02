@@ -13,4 +13,5 @@ def test_root_endpoint_returns_application_information(client):
 
     assert response.status_code == 200
     assert response.json()["application"] == "LabControl"
-    assert response.json()["environment"] == "development"
+    assert response.json()["environment"] == "test"
+
